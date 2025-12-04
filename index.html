@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>李月恩 - 个人简历</title>
+  <!-- 引入外部资源 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+  
+  <!-- Tailwind 配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#165DFF',
+            secondary: '#FF7D00',
+            dark: '#1E293B',
+            light: '#F8FAFC',
+            gray: {
+              100: '#F1F5F9',
+              200: '#E2E8F0',
+              300: '#CBD5E1',
+              400: '#94A3B8',
+              500: '#64748B',
+              600: '#475569',
+              700: '#334155',
+              800: '#1E293B',
+              900: '#0F172A',
+            }
+          },
+          fontFamily: {
+            inter: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.8s ease-in-out',
+            'slide-up': 'slideUp 0.8s ease-out',
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            slideUp: {
+              '0%': { transform: 'translateY(30px)', opacity: '0' },
+              '100%': { transform: 'translateY(0)', opacity: '1' },
+            }
+          },
+          boxShadow: {
+            'card': '0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.03)',
+            'card-hover': '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+          }
+        },
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      .bg-gradient-primary {
+        background: linear-gradient(135deg, #165DFF 0%, #0F48D9 100%);
+      }
+      .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+      }
+      .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      .section-padding {
+        padding-top: clamp(3rem, 8vw, 6rem);
+        padding-bottom: clamp(3rem, 8vw, 6rem);
+      }
+      .text-balance {
+        text-wrap: balance;
+      }
+    }
+  </style>
+</head>
+
+<body class="font-inter bg-light text-gray-800 overflow-x-hidden">
+  <!-- 导航栏 -->
+  <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-transparent">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center py-4">
+        <a href="#" class="text-2xl font-bold text-white text-shadow flex items-center">
+          <span class="text-secondary mr-1">李</span>月恩
+          <span class="ml-2 text-sm font-normal text-gray-100 hidden md:inline-block">| 产品设计师</span>
+        </a>
+        
+        <!-- 桌面导航 -->
+        <nav class="hidden md:flex space-x-8">
+          <a href="#about" class="text-white hover:text-secondary transition-colors duration-300">关于我</a>
+          <a href="#skills" class="text-white hover:text-secondary transition-colors duration-300">技能</a>
+          <a href="#experience" class="text-white hover:text-secondary transition-colors duration-300">工作经历</a>
+          <a href="#projects" class="text-white hover:text-secondary transition-colors duration-300">项目作品</a>
+          <a href="#contact" class="text-white hover:text-secondary transition-colors duration-300">联系我</a>
+        </nav>
+        
+        <!-- 下载简历按钮 -->
+        <a href="#contact" class="hidden md:inline-block bg-secondary hover:bg-secondary/90 text-white font-medium py-2 px-4 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg">
+          下载简历
+        </a>
+        
+        <!-- 移动端菜单按钮 -->
+        <button id="menu-toggle" class="md:hidden text-white text-2xl">
+          <i class="fa fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    
+    <!-- 移动端导航菜单 -->
+    <div id="mobile-menu" class="md:hidden bg-dark/95 backdrop-blur-md hidden absolute w-full">
+      <div class="container mx-auto px-4 py-4 flex flex-col space-y-4">
+        <a href="#about" class="text-white hover:text-secondary py-2 border-b border-gray-700 transition-colors duration-300">关于我</a>
+        <a href="#skills" class="text-white hover:text-secondary py-2 border-b border-gray-700 transition-colors duration-300">技能</a>
+        <a href="#experience" class="text-white hover:text-secondary py-2 border-b border-gray-700 transition-colors duration-300">工作经历</a>
+        <a href="#projects" class="text-white hover:text-secondary py-2 border-b border-gray-700 transition-colors duration-300">项目作品</a>
+        <a href="#contact" class="text-white hover:text-secondary py-2 transition-colors duration-300">联系我</a>
+        <a href="#contact" class="bg-secondary hover:bg-secondary/90 text-white font-medium py-2 px-4 rounded-lg text-center transition-all duration-300">
+          下载简历
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 英雄区域 -->
+  <section class="bg-gradient-primary min-h-screen flex items-center relative overflow-hidden">
+    <!-- 装饰元素 -->
+    <div class="absolute top-20 right-10 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-20 left-10 w-80 h-80 bg-secondary/20 rounded-full blur-3xl"></div>
+    
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="animate-fade-in">
+          <h1 class="text-[clamp(2.5rem,5vw,4rem)] font-bold text-white leading-tight text-balance">
+            你好，我是 <span class="text-secondary">李月恩</span>
+          </h1>
+          <h2 class="text-[clamp(1.2rem,3vw,1.8rem)] text-gray-100 mt-4 mb-8 max-w-xl">
+            产品设计师 & UI/UX 专家，专注于创建用户体验卓越的数字产品
+          </h2>
+          <p class="text-gray-200 text-lg mb-10 max-w-lg">
+            拥有5年+产品设计经验，擅长用户研究、交互设计和视觉设计，致力于将复杂问题转化为简单优雅的解决方案。
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a href="#projects" class="bg-white text-primary hover:bg-gray-100 font-medium py-3 px-8 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg flex items-center">
+              <i class="fa fa-briefcase mr-2"></i> 查看作品
+            </a>
+            <a href="#contact" class="bg-transparent border-2 border-white text-white hover:bg-white/10 font-medium py-3 px-8 rounded-lg transition-all duration-300 flex items-center">
+              <i class="fa fa-envelope mr-2"></i> 联系我
+            </a>
+          </div>
+          
+          <!-- 社交媒体链接 -->
+          <div class="mt-12 flex space-x-6">
+            <a href="#" class="text-white hover:text-secondary text-xl transition-colors duration-300">
+              <i class="fa fa-linkedin-square"></i>
+            </a>
+            <a href="#" class="text-white hover:text-secondary text-xl transition-colors duration-300">
+              <i class="fa fa-behance-square"></i>
+            </a>
+            <a href="#" class="text-white hover:text-secondary text-xl transition-colors duration-300">
+              <i class="fa fa-dribbble"></i>
+            </a>
+            <a href="#" class="text-white hover:text-secondary text-xl transition-colors duration-300">
+              <i class="fa fa-github-square"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div class="relative animate-slide-up delay-300">
+          <div class="relative z-10 rounded-2xl overflow-hidden shadow-2xl transform transition-transform duration-500 hover:scale-[1.02]">
+            <img src="https://picsum.photos/id/1005/600/800" alt="李月恩个人照片" class="w-full h-auto object-cover rounded-2xl">
+            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-dark to-transparent p-6">
+              <div class="flex items-center space-x-4">
+                <div class="bg-primary/80 text-white text-sm font-medium py-1 px-3 rounded-full">产品设计</div>
+                <div class="bg-secondary/80 text-white text-sm font-medium py-1 px-3 rounded-full">UI/UX</div>
+                <div class="bg-gray-700/80 text-white text-sm font-medium py-1 px-3 rounded-full">用户研究</div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 装饰卡片 -->
+          <div class="absolute -top-6 -right-6 bg-white rounded-xl p-4 shadow-xl hidden md:block">
+            <div class="text-center">
+              <div class="text-3xl font-bold text-primary">5+</div>
+              <div class="text-gray-600 text-sm">工作年限</div>
+            </div>
+          </div>
+          <div class="absolute -bottom-6 -left-6 bg-white rounded-xl p-4 shadow-xl hidden md:block">
+            <div class="text-center">
+              <div class="text-3xl font-bold text-secondary">30+</div>
+              <div class="text-gray-600 text-sm">完成项目</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 滚动指示器 -->
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+      <a href="#about" class="text-white text-2xl">
+        <i class="fa fa-angle-down"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- 关于我 -->
+  <section id="about" class="section-padding bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark mb-4">关于我</h2>
+        <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+        <p class="text-gray-600 max-w-2xl mx-auto text-lg">
+          专注于产品设计领域，热衷于创造既美观又实用的数字产品体验
+        </p>
+      </div>
+      
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="relative">
+          <img src="https://picsum.photos/id/1012/600/800" alt="李月恩工作照" class="w-full h-auto rounded-2xl shadow-card">
+          <div class="absolute -bottom-6 -right-6 bg-primary text-white p-6 rounded-xl shadow-xl hidden md:block">
+            <div class="text-3xl font-bold">5+</div>
+            <div class="text-sm opacity-90">专业设计经验</div>
+          </div>
+        </div>
+        
+        <div>
+          <h3 class="text-2xl font-bold text-dark mb-4">个人简介</h3>
+          <p class="text-gray-700 mb-6 leading-relaxed">
+            我是一名充满激情的产品设计师，拥有5年以上的专业经验，擅长将用户需求转化为直观、美观且功能完善的产品体验。我热衷于探索设计与技术的结合点，不断学习新的设计工具和方法。
+          </p>
+          <p class="text-gray-700 mb-8 leading-relaxed">
+            我的设计理念是：<span class="font-semibold text-primary">以用户为中心，简洁至上</span>。我相信好的设计应该是无形的，让用户能够自然地完成任务，而不被复杂的界面所困扰。
+          </p>
+          
+          <!-- 个人信息卡片 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+            <div class="bg-gray-100 p-4 rounded-lg">
+              <div class="flex items-center">
+                <i class="fa fa-user text-primary text-xl mr-3"></i>
+                <div>
+                  <div class="text-gray-500 text-sm">姓名</div>
+                  <div class="text-gray-800 font-medium">李月恩</div>
+                </div>
+              </div>
+            </div>
+            <div class="bg-gray-100 p-4 rounded-lg">
+              <div class="flex items-center">
+                <i class="fa fa-briefcase text-primary text-xl mr-3"></i>
+                <div>
+                  <div class="text-gray-500 text-sm">职业</div>
+                  <div class="text-gray-800 font-medium">产品设计师</div>
+                </div>
+              </div>
+            </div>
+            <div class="bg-gray-100 p-4 rounded-lg">
+              <div class="flex items-center">
+                <i class="fa fa-map-marker text-primary text-xl mr-3"></i>
+                <div>
+                  <div class="text-gray-500 text-sm">所在地</div>
+                  <div class="text-gray-800 font-medium">北京市</div>
+                </div>
+              </div>
+            </div>
+            <div class="bg-gray-100 p-4 rounded-lg">
+              <div class="flex items-center">
+                <i class="fa fa-graduation-cap text-primary text-xl mr-3"></i>
+                <div>
+                  <div class="text-gray-500 text-sm">学历</div>
+                  <div class="text-gray-800 font-medium">硕士</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <a href="#contact" class="inline-block bg-primary hover:bg-primary/90 text-white font-medium py-3 px-8 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg flex items-center">
+            <i class="fa fa-download mr-2"></i> 下载完整简历
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 技能 -->
+  <section id="skills" class="section-padding bg-gray-100">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark mb-4">专业技能</h2>
+        <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+        <p class="text-gray-600 max-w-2xl mx-auto text-lg">
+          不断学习和提升，掌握多种设计工具和技能，为项目提供全方位的设计支持
+        </p>
+      </div>
+      
+      <div class="grid md:grid-cols-2 gap-12">
+        <!-- 技能进度条 -->
+        <div>
+          <h3 class="text-2xl font-bold text-dark mb-8">核心技能</h3>
+          
+          <div class="space-y-8">
+            <!-- UI设计 -->
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <span class="font-medium text-gray-800">UI设计</span>
+                <span class="text-gray-600">95%</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2.5">
+                <div class="bg-primary h-2.5 rounded-full" style="width: 95%"></div>
+              </div>
+            </div>
+            
+            <!-- UX设计 -->
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <span class="font-medium text-gray-800">UX设计</span>
+                <span class="text-gray-600">90%</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2.5">
+                <div class="bg-primary h-2.5 rounded-full" style="width: 90%"></div>
+              </div>
+            </div>
+            
+            <!-- 产品设计 -->
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <span class="font-medium text-gray-800">产品设计</span>
+                <span class="text-gray-600">88%</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2.5">
+                <div class="bg-primary h-2.5 rounded-full" style="width: 88%"></div>
+              </div>
+            </div>
+            
+            <!-- 用户研究 -->
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <span class="font-medium text-gray-800">用户研究</span>
+                <span class="text-gray-600">85%</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2.5">
+                <div class="bg-primary h-2.5 rounded-full" style="width: 85%"></div>
+              </div>
+            </div>
+            
+            <!-- 交互原型 -->
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <span class="font-medium text-gray-800">交互原型</span>
+                <span class="text-gray-600">92%</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2.5">
+                <div class="bg-primary h-2.5 rounded-full" style="width: 92%"></div>
+              </div>
+            </div>
+            
+            <!-- 设计系统 -->
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <span class="font-medium text-gray-800">设计系统</span>
+                <span class="text-gray-600">86%</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2.5">
+                <div class="bg-primary h-2.5 rounded-full" style="width: 86%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 技能图表和工具 -->
+        <div>
+          <h3 class="text-2xl font-bold text-dark mb-8">技能分布 & 工具</h3>
+          
+          <!-- 技能分布图表 -->
+          <div class="bg-white p-6 rounded-xl shadow-card mb-8">
+            <canvas id="skillsChart" height="250"></canvas>
+          </div>
+          
+          <!-- 工具技能 -->
+          <h4 class="text-xl font-semibold text-gray-800 mb-4">常用工具</h4>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+            <div class="bg-white p-4 rounded-lg shadow-sm flex flex-col items-center text-center hover:shadow-card-hover transition-shadow duration-300">
+              <i class="fa fa-paint-brush text-primary text-2xl mb-2"></i>
+              <span class="font-medium">Figma</span>
+            </div>
+            <div class="bg-white p-4 rounded-lg shadow-sm flex flex-col items-center text-center hover:shadow-card-hover transition-shadow duration-300">
+              <i class="fa fa-object-group text-primary text-2xl mb-2"></i>
+              <span class="font-medium">Sketch</span>
+            </div>
+            <div class="bg-white p-4 rounded-lg shadow-sm flex flex-col items-center text-center hover:shadow-card-hover transition-shadow duration-300">
+              <i class="fa fa-play-circle text-primary text-2xl mb-2"></i>
+              <span class="font-medium">Principle</span>
+            </div>
+            <div class="bg-white p-4 rounded-lg shadow-sm flex flex-col items-center text-center hover:shadow-card-hover transition-shadow duration-300">
+              <i class="fa fa-code text-primary text-2xl mb-2"></i>
+              <span class="font-medium">Axure</span>
+            </div>
+            <div class="bg-white p-4 rounded-lg shadow-sm flex flex-col items-center text-center hover:shadow-card-hover transition-shadow duration-300">
+              <i class="fa fa-bar-chart text-primary text-2xl mb-2"></i>
+              <span class="font-medium">Miro</span>
+            </div>
+            <div class="bg-white p-4 rounded-lg shadow-sm flex flex-col items-center text-center hover:shadow-card-hover transition-shadow duration-300">
+              <i class="fa fa-picture-o text-primary text-2xl mb-2"></i>
+              <span class="font-medium">Photoshop</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 工作经历 -->
+  <section id="experience" class="section-padding bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark mb-4">工作经历</h2>
+        <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+        <p class="text-gray-600 max-w-2xl mx-auto text-lg">
+          在不同行业和公司的工作经历，塑造了我全面的设计能力和解决问题的思维方式
+        </p>
+      </div>
+      
+      <div class="relative">
+        <!-- 时间线主线 -->
+        <div class="absolute left-0 md:left-1/2 top-0 bottom-0 w-0.5 bg-gray-200 transform md:-translate-x-1/2"></div>
+        
+        <!-- 工作经历1 -->
+        <div class="mb-12 relative">
+          <div class="grid md:grid-cols-2 gap-8 items-center">
+            <div class="md:text-right md:pr-12 order-2 md:order-1">
+              <span class="inline-block bg-primary/10 text-primary text-sm font-medium py-1 px-3 rounded-full mb-3">2021 - 至今</span>
+              <h3 class="text-2xl font-bold text-dark mb-2">高级产品设计师</h3>
+              <p class="text-gray-600 mb-4">北京某互联网科技有限公司</p>
+              <ul class="text-gray-700 space-y-2">
+                <li class="flex md:justify-end">
+                  <i class="fa fa-check-circle text-secondary mt-1 md:ml-2 md:order-2"></i>
+                  <span class="md:order-1">负责公司核心产品的用户体验设计和界面优化</span>
+                </li>
+                <li class="flex md:justify-end">
+                  <i class="fa fa-check-circle text-secondary mt-1 md:ml-2 md:order-2"></i>
+                  <span class="md:order-1">主导设计系统的建立和维护，提升团队设计效率30%</span>
+                </li>
+                <li class="flex md:justify-end">
+                  <i class="fa fa-check-circle text-secondary mt-1 md:ml-2 md:order-2"></i>
+                  <span class="md:order-1">参与用户研究、需求分析和产品规划，推动产品迭代优化</span>
+                </li>
+                <li class="flex md:justify-end">
+                  <i class="fa fa-check-circle text-secondary mt-1 md:ml-2 md:order-2"></i>
+                  <span class="md:order-1">与研发、产品、市场等跨部门协作，确保设计方案落地</span>
+                </li>
+              </ul>
+            </div>
+            
+            <div class="order-1 md:order-2 flex justify-start md:justify-center">
+              <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white z-10 shadow-lg">
+                <i class="fa fa-briefcase"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 工作经历2 -->
+        <div class="mb-12 relative">
+          <div class="grid md:grid-cols-2 gap-8 items-center">
+            <div class="md:pl-12">
+              <span class="inline-block bg-primary/10 text-primary text-sm font-medium py-1 px-3 rounded-full mb-3">2018 - 2021</span>
+              <h3 class="text-2xl font-bold text-dark mb-2">UI/UX设计师</h3>
+              <p class="text-gray-600 mb-4">上海某移动应用开发公司</p>
+              <ul class="text-gray-700 space-y-2">
+                <li class="flex">
+                  <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                  <span>负责移动应用的界面设计和交互原型制作</span>
+                </li>
+                <li class="flex">
+                  <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                  <span>参与用户测试和数据分析，优化产品体验</span>
+                </li>
+                <li class="flex">
+                  <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                  <span>设计营销活动页面，提升转化率25%</span>
+                </li>
+                <li class="flex">
+                  <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                  <span>协助建立设计规范，统一产品视觉风格</span>
+                </li>
+              </ul>
+            </div>
+            
+            <div class="flex justify-start md:justify-center">
+              <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white z-10 shadow-lg">
+                <i class="fa fa-mobile"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 工作经历3 -->
+        <div class="relative">
+          <div class="grid md:grid-cols-2 gap-8 items-center">
+            <div class="md:text-right md:pr-12 order-2 md:order-1">
+              <span class="inline-block bg-primary/10 text-primary text-sm font-medium py-1 px-3 rounded-full mb-3">2016 - 2018</span>
+              <h3 class="text-2xl font-bold text-dark mb-2">视觉设计师</h3>
+              <p class="text-gray-600 mb-4">广州某广告设计公司</p>
+              <ul class="text-gray-700 space-y-2">
+                <li class="flex md:justify-end">
+                  <i class="fa fa-check-circle text-secondary mt-1 md:ml-2 md:order-2"></i>
+                  <span class="md:order-1">负责客户品牌视觉设计和宣传物料制作</span>
+                </li>
+                <li class="flex md:justify-end">
+                  <i class="fa fa-check-circle text-secondary mt-1 md:ml-2 md:order-2"></i>
+                  <span class="md:order-1">参与网站和H5页面设计，提升用户视觉体验</span>
+                </li>
+                <li class="flex md:justify-end">
+                  <i class="fa fa-check-circle text-secondary mt-1 md:ml-2 md:order-2"></i>
+                  <span class="md:order-1">协助客户进行品牌形象升级和视觉规范制定</span>
+                </li>
+                <li class="flex md:justify-end">
+                  <i class="fa fa-check-circle text-secondary mt-1 md:ml-2 md:order-2"></i>
+                  <span class="md:order-1">与文案和策划团队协作，完成完整的营销方案</span>
+                </li>
+              </ul>
+            </div>
+            
+            <div class="order-1 md:order-2 flex justify-start md:justify-center">
+              <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white z-10 shadow-lg">
+                <i class="fa fa-paint-brush"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 教育背景 -->
+  <section class="section-padding bg-gray-100">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark mb-4">教育背景</h2>
+        <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+        <p class="text-gray-600 max-w-2xl mx-auto text-lg">
+          系统的学术教育为我的设计职业生涯奠定了坚实的理论基础
+        </p>
+      </div>
+      
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- 硕士教育 -->
+        <div class="bg-white rounded-xl shadow-card p-8 hover:shadow-card-hover transition-shadow duration-300 transform hover:-translate-y-1">
+          <div class="flex items-center mb-6">
+            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary mr-4">
+              <i class="fa fa-graduation-cap text-xl"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-dark">交互设计硕士</h3>
+              <p class="text-gray-600">清华大学</p>
+            </div>
+          </div>
+          <span class="inline-block bg-gray-100 text-gray-600 text-sm font-medium py-1 px-3 rounded-full mb-4">2013 - 2016</span>
+          <p class="text-gray-700 mb-4">
+            专注于用户体验设计、交互设计理论和方法研究，参与多项科研项目，发表学术论文2篇。
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="bg-primary/10 text-primary text-xs py-1 px-2 rounded-full">用户体验研究</span>
+            <span class="bg-primary/10 text-primary text-xs py-1 px-2 rounded-full">交互设计</span>
+            <span class="bg-primary/10 text-primary text-xs py-1 px-2 rounded-full">人机交互</span>
+            <span class="bg-primary/10 text-primary text-xs py-1 px-2 rounded-full">设计思维</span>
+          </div>
+        </div>
+        
+        <!-- 本科教育 -->
+        <div class="bg-white rounded-xl shadow-card p-8 hover:shadow-card-hover transition-shadow duration-300 transform hover:-translate-y-1">
+          <div class="flex items-center mb-6">
+            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary mr-4">
+              <i class="fa fa-university text-xl"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-dark">视觉传达设计学士</h3>
+              <p class="text-gray-600">中央美术学院</p>
+            </div>
+          </div>
+          <span class="inline-block bg-gray-100 text-gray-600 text-sm font-medium py-1 px-3 rounded-full mb-4">2009 - 2013</span>
+          <p class="text-gray-700 mb-4">
+            系统学习视觉设计基础、平面设计、数字媒体设计等课程，获得校级优秀毕业生称号。
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="bg-primary/10 text-primary text-xs py-1 px-2 rounded-full">视觉设计</span>
+            <span class="bg-primary/10 text-primary text-xs py-1 px-2 rounded-full">平面设计</span>
+            <span class="bg-primary/10 text-primary text-xs py-1 px-2 rounded-full">品牌设计</span>
+            <span class="bg-primary/10 text-primary text-xs py-1 px-2 rounded-full">数字媒体</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 项目作品 -->
+  <section id="projects" class="section-padding bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark mb-4">项目作品</h2>
+        <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+        <p class="text-gray-600 max-w-2xl mx-auto text-lg">
+          精选的设计项目，展示我的设计理念、方法和成果
+        </p>
+      </div>
+      
+      <!-- 项目过滤 -->
+      <div class="flex flex-wrap justify-center gap-3 mb-12">
+        <button class="project-filter active bg-primary text-white font-medium py-2 px-6 rounded-full transition-all duration-300" data-filter="all">
+          全部项目
+        </button>
+        <button class="project-filter bg-gray-100 text-gray-700 hover:bg-gray-200 font-medium py-2 px-6 rounded-full transition-all duration-300" data-filter="mobile">
+          移动应用
+        </button>
+        <button class="project-filter bg-gray-100 text-gray-700 hover:bg-gray-200 font-medium py-2 px-6 rounded-full transition-all duration-300" data-filter="web">
+          网站设计
+        </button>
+        <button class="project-filter bg-gray-100 text-gray-700 hover:bg-gray-200 font-medium py-2 px-6 rounded-full transition-all duration-300" data-filter="product">
+          产品设计
+        </button>
+      </div>
+      
+      <!-- 项目网格 -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- 项目1 -->
+        <div class="project-item" data-category="mobile">
+          <div class="bg-white rounded-xl shadow-card overflow-hidden group hover:shadow-card-hover transition-all duration-300">
+            <div class="relative overflow-hidden">
+              <img src="https://picsum.photos/id/1/600/400" alt="健康管理APP设计" class="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-110">
+              <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                <div class="p-6">
+                  <a href="#" class="inline-block bg-white text-primary hover:bg-gray-100 font-medium py-2 px-4 rounded-lg transition-all duration-300 text-sm">
+                    查看详情
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="p-6">
+              <span class="inline-block bg-secondary/10 text-secondary text-xs font-medium py-1 px-2 rounded-full mb-3">移动应用</span>
+              <h3 class="text-xl font-bold text-dark mb-2 group-hover:text-primary transition-colors duration-300">健康管理APP设计</h3>
+              <p class="text-gray-600 mb-4">
+                一款集健康数据监测、饮食推荐、运动计划于一体的移动应用，提升用户健康管理体验。
+              </p>
+              <div class="flex justify-between items-center">
+                <div class="flex items-center text-gray-500 text-sm">
+                  <i class="fa fa-calendar mr-1"></i> 2023
+                </div>
+                <div class="flex space-x-2">
+                  <span class="bg-gray-100 text-gray-600 text-xs py-1 px-2 rounded-full">UI设计</span>
+                  <span class="bg-gray-100 text-gray-600 text-xs py-1 px-2 rounded-full">UX设计</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 项目2 -->
+        <div class="project-item" data-category="web">
+          <div class="bg-white rounded-xl shadow-card overflow-hidden group hover:shadow-card-hover transition-all duration-300">
+            <div class="relative overflow-hidden">
+              <img src="https://picsum.photos/id/20/600/400" alt="企业官网改版" class="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-110">
+              <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                <div class="p-6">
+                  <a href="#" class="inline-block bg-white text-primary hover:bg-gray-100 font-medium py-2 px-4 rounded-lg transition-all duration-300 text-sm">
+                    查看详情
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="p-6">
+              <span class="inline-block bg-primary/10 text-primary text-xs font-medium py-1 px-2 rounded-full mb-3">网站设计</span>
+              <h3 class="text-xl font-bold text-dark mb-2 group-hover:text-primary transition-colors duration-300">企业官网改版</h3>
+              <p class="text-gray-600 mb-4">
+                为科技公司进行官网改版设计，提升品牌形象和用户体验，优化转化率和SEO表现。
+              </p>
+              <div class="flex justify-between items-center">
+                <div class="flex items-center text-gray-500 text-sm">
+                  <i class="fa fa-calendar mr-1"></i> 2022
+                </div>
+                <div class="flex space-x-2">
+                  <span class="bg-gray-100 text-gray-600 text-xs py-1 px-2 rounded-full">视觉设计</span>
+                  <span class="bg-gray-100 text-gray-600 text-xs py-1 px-2 rounded-full">响应式</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 项目3 -->
+        <div class="project-item" data-category="product">
+          <div class="bg-white rounded-xl shadow-card overflow-hidden group hover:shadow-card-hover transition-all duration-300">
+            <div class="relative overflow-hidden">
+              <img src="https://picsum.photos/id/48/600/400" alt="协作工具产品设计" class="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-110">
+              <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                <div class="p-6">
+                  <a href="#" class="inline-block bg-white text-primary hover:bg-gray-100 font-medium py-2 px-4 rounded-lg transition-all duration-300 text-sm">
+                    查看详情
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="p-6">
+              <span class="inline-block bg-gray-700/10 text-gray-700 text-xs font-medium py-1 px-2 rounded-full mb-3">产品设计</span>
+              <h3 class="text-xl font-bold text-dark mb-2 group-hover:text-primary transition-colors duration-300">协作工具产品设计</h3>
+              <p class="text-gray-600 mb-4">
+                设计一款面向团队的协作工具，包含任务管理、文件共享、沟通协作等核心功能。
+              </p>
+              <div class="flex justify-between items-center">
+                <div class="flex items-center text-gray-500 text-sm">
+                  <i class="fa fa-calendar mr-1"></i> 2021
+                </div>
+                <div class="flex space-x-2">
+                  <span class="bg-gray-100 text-gray-600 text-xs py-1 px-2 rounded-full">产品设计</span>
+                  <span class="bg-gray-100 text-gray-600 text-xs py-1 px-2 rounded-full">交互设计</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 项目4 -->
+        <div class="project-item" data-category="mobile">
+          <div class="bg-white rounded-xl shadow-card overflow-hidden group hover:shadow-card-hover transition-all duration-300">
+            <div class="relative overflow-hidden">
+              <img src="https://picsum.photos/id/60/600/400" alt="金融理财APP重构" class="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-110">
+              <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                <div class="p-6">
+                  <a href="#" class="inline-block bg-white text-primary hover:bg-gray-100 font-medium py-2 px-4 rounded-lg transition-all duration-300 text-sm">
+                    查看详情
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="p-6">
+              <span class="inline-block bg-secondary/10 text-secondary text-xs font-medium py-1 px-2 rounded-full mb-3">移动应用</span>
+              <h3 class="text-xl font-bold text-dark mb-2 group-hover:text-primary transition-colors duration-300">金融理财APP重构</h3>
+              <p class="text-gray-600 mb-4">
+                对现有金融理财APP进行全面重构，优化用户流程，提升安全性和易用性。
+              </p>
+              <div class="flex justify-between items-center">
+                <div class="flex items-center text-gray-500 text-sm">
+                  <i class="fa fa-calendar mr-1"></i> 2022
+                </div>
+                <div class="flex space-x-2">
+                  <span class="bg-gray-100 text-gray-600 text-xs py-1 px-2 rounded-full">UX重构</span>
+                  <span class="bg-gray-100 text-gray-600 text-xs py-1 px-2 rounded-full">UI设计</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 项目5 -->
+        <div class="project-item" data-category="web">
+          <div class="bg-white rounded-xl shadow-card overflow-hidden group hover:shadow-card-hover transition-all duration-300">
+            <div class="relative overflow-hidden">
+              <img src="https://picsum.photos/id/96/600/400" alt="电商平台设计" class="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-110">
+              <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                <div class="p-6">
+                  <a href="#" class="inline-block bg-white text-primary hover:bg-gray-100 font-medium py-2 px-4 rounded-lg transition-all duration-300 text-sm">
+                    查看详情
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="p-6">
+              <span class="inline-block bg-primary/10 text-primary text-xs font-medium py-1 px-2 rounded-full mb-3">网站设计</span>
+              <h3 class="text-xl font-bold text-dark mb-2 group-hover:text-primary transition-colors duration-300">电商平台设计</h3>
+              <p class="text-gray-600 mb-4">
+                设计B2C电商平台，优化商品展示、购物流程和支付体验，提升用户转化率。
+              </p>
+              <div class="flex justify-between items-center">
+                <div class="flex items-center text-gray-500 text-sm">
+                  <i class="fa fa-calendar mr-1"></i> 2020
+                </div>
+                <div class="flex space-x-2">
+                  <span class="bg-gray-100 text-gray-600 text-xs py-1 px-2 rounded-full">电商设计</span>
+                  <span class="bg-gray-100 text-gray-600 text-xs py-1 px-2 rounded-full">UI/UX</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 项目6 -->
+        <div class="project-item" data-category="product">
+          <div class="bg-white rounded-xl shadow-card overflow-hidden group hover:shadow-card-hover transition-all duration-300">
+            <div class="relative overflow-hidden">
+              <img src="https://picsum.photos/id/26/600/400" alt="教育类产品设计" class="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-110">
+              <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                <div class="p-6">
+                  <a href="#" class="inline-block bg-white text-primary hover:bg-gray-100 font-medium py-2 px-4 rounded-lg transition-all duration-300 text-sm">
+                    查看详情
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="p-6">
+              <span class="inline-block bg-gray-700/10 text-gray-700 text-xs font-medium py-1 px-2 rounded-full mb-3">产品设计</span>
+              <h3 class="text-xl font-bold text-dark mb-2 group-hover:text-primary transition-colors duration-300">教育类产品设计</h3>
+              <p class="text-gray-600 mb-4">
+                设计一款在线教育平台，包含课程展示、学习互动、进度跟踪等核心功能。
+              </p>
+              <div class="flex justify-between items-center">
+                <div class="flex items-center text-gray-500 text-sm">
+                  <i class="fa fa-calendar mr-1"></i> 2021
+                </div>
+                <div class="flex space-x-2">
+                  <span class="bg-gray-100 text-gray-600 text-xs py-1 px-2 rounded-full">产品设计</span>
+                  <span class="bg-gray-100 text-gray-600 text-xs py-1 px-2 rounded-full">用户研究</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 成就与证书 -->
+  <section class="section-padding bg-gray-100">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark mb-4">成就与证书</h2>
+        <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+        <p class="text-gray-600 max-w-2xl mx-auto text-lg">
+          专业认证和行业奖项，见证我的专业成长和能力认可
+        </p>
+      </div>
+      
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- 证书1 -->
+        <div class="bg-white rounded-xl shadow-card p-6 hover:shadow-card-hover transition-all duration-300 transform hover:-translate-y-1">
+          <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center text-primary mb-6">
+            <i class="fa fa-certificate text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-bold text-dark mb-3">Figma 高级认证</h3>
+          <p class="text-gray-600 mb-4">
+            获得Figma官方高级设计师认证，熟练掌握Figma的高级功能和设计技巧。
+          </p>
+          <span class="inline-block bg-gray-100 text-gray-600 text-sm font-medium py-1 px-3 rounded-full">2023年</span>
+        </div>
+        
+        <!-- 证书2 -->
+        <div class="bg-white rounded-xl shadow-card p-6 hover:shadow-card-hover transition-all duration-300 transform hover:-translate-y-1">
+          <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center text-primary mb-6">
+            <i class="fa fa-trophy text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-bold text-dark mb-3">最佳UI设计奖</h3>
+          <p class="text-gray-600 mb-4">
+            作品《健康管理APP》获得2022年度中国UI设计大赛移动应用类金奖。
+          </p>
+          <span class="inline-block bg-gray-100 text-gray-600 text-sm font-medium py-1 px-3 rounded-full">2022年</span>
+        </div>
+        
+        <!-- 证书3 -->
+        <div class="bg-white rounded-xl shadow-card p-6 hover:shadow-card-hover transition-all duration-300 transform hover:-translate-y-1">
+          <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center text-primary mb-6">
+            <i class="fa fa-graduation-cap text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-bold text-dark mb-3">用户体验设计师认证</h3>
+          <p class="text-gray-600 mb-4">
+            获得国际用户体验协会(UXPA)认证的高级用户体验设计师资格。
+          </p>
+          <span class="inline-block bg-gray-100 text-gray-600 text-sm font-medium py-1 px-3 rounded-full">2021年</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系我 -->
+  <section id="contact" class="section-padding bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark mb-4">联系我</h2>
+        <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+        <p class="text-gray-600 max-w-2xl mx-auto text-lg">
+          无论您是有项目合作、工作机会，还是想交流设计经验，都欢迎随时联系我
+        </p>
+      </div>
+      
+      <div class="grid md:grid-cols-2 gap-12">
+        <!-- 联系信息 -->
+        <div>
+          <h3 class="text-2xl font-bold text-dark mb-8">联系方式</h3>
+          
+          <div class="space-y-6 mb-8">
+            <div class="flex items-start">
+              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary mr-4 flex-shrink-0">
+                <i class="fa fa-envelope"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-800 mb-1">电子邮箱</h4>
+                <p class="text-gray-600">liyueen@example.com</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start">
+              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary mr-4 flex-shrink-0">
+                <i class="fa fa-phone"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-800 mb-1">电话</h4>
+                <p class="text-gray-600">+86 138 **** 8888</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start">
+              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary mr-4 flex-shrink-0">
+                <i class="fa fa-map-marker"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-800 mb-1">所在地</h4>
+                <p class="text-gray-600">北京市朝阳区</p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 社交媒体 -->
+          <h4 class="font-semibold text-gray-800 mb-4">社交媒体</h4>
+          <div class="flex space-x-4">
+            <a href="#" class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all duration-300">
+              <i class="fa fa-weixin"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all duration-300">
+              <i class="fa fa-weibo"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all duration-300">
+              <i class="fa fa-linkedin"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all duration-300">
+              <i class="fa fa-behance"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all duration-300">
+              <i class="fa fa-github"></i>
+            </a>
+          </div>
+          
+          <!-- 下载简历 -->
+          <div class="mt-10">
+            <a href="#" class="inline-block bg-primary hover:bg-primary/90 text-white font-medium py-3 px-8 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg flex items-center">
+              <i class="fa fa-download mr-2"></i> 下载简历 (PDF)
+            </a>
+          </div>
+        </div>
+        
+        <!-- 联系表单 -->
+        <div>
+          <div class="bg-gray-50 rounded-2xl p-8 shadow-card">
+            <h3 class="text-2xl font-bold text-dark mb-6">发送消息</h3>
+            <form id="contact-form" class="space-y-6">
+              <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                  <label for="name" class="block text-gray-700 font-medium mb-2">姓名</label>
+                  <input type="text" id="name" name="name" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring focus:ring-primary/20 outline-none transition-all duration-300" placeholder="请输入您的姓名">
+                </div>
+                <div>
+                  <label for="email" class="block text-gray-700 font-medium mb-2">电子邮箱</label>
+                  <input type="email" id="email" name="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring focus:ring-primary/20 outline-none transition-all duration-300" placeholder="请输入您的电子邮箱">
+                </div>
+              </div>
+              <div>
+                <label for="subject" class="block text-gray-700 font-medium mb-2">主题</label>
+                <input type="text" id="subject" name="subject" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring focus:ring-primary/20 outline-none transition-all duration-300" placeholder="请输入消息主题">
+              </div>
+              <div>
+                <label for="message" class="block text-gray-700 font-medium mb-2">消息内容</label>
+                <textarea id="message" name="message" rows="5" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring focus:ring-primary/20 outline-none transition-all duration-300 resize-none" placeholder="请输入您的消息内容"></textarea>
+              </div>
+              <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-white font-medium py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-[1.02] shadow-lg flex items-center justify-center">
+                <i class="fa fa-paper-plane mr-2"></i> 发送消息
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="bg-dark text-white py-12">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-8 mb-12">
+        <div>
+          <h3 class="text-2xl font-bold mb-4 flex items-center">
+            <span class="text-secondary mr-1">李</span>月恩
+          </h3>
+          <p class="text-gray-400 mb-6">
+            产品设计师 & UI/UX 专家，专注于创建用户体验卓越的数字产品
+          </p>
+          <div class="flex space-x-4">
+            <a href="#" class="text-gray-400 hover:text-secondary transition-colors duration-300">
+              <i class="fa fa-weixin"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-secondary transition-colors duration-300">
+              <i class="fa fa-weibo"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-secondary transition-colors duration-300">
+              <i class="fa fa-linkedin"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-secondary transition-colors duration-300">
+              <i class="fa fa-behance"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-secondary transition-colors duration-300">
+              <i class="fa fa-github"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h4 class="text-lg font-semibold mb-4">快速链接</h4>
+          <ul class="space-y-2">
+            <li><a href="#about" class="text-gray-400 hover:text-secondary transition-colors duration-300">关于我</a></li>
+            <li><a href="#skills" class="text-gray-400 hover:text-secondary transition-colors duration-300">技能</a></li>
+            <li><a href="#experience" class="text-gray-400 hover:text-secondary transition-colors duration-300">工作经历</a></li>
+            <li><a href="#projects" class="text-gray-400 hover:text-secondary transition-colors duration-300">项目作品</a></li>
+            <li><a href="#contact" class="text-gray-400 hover:text-secondary transition-colors duration-300">联系我</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="text-lg font-semibold mb-4">联系信息</h4>
+          <ul class="space-y-2">
+            <li class="flex items-start">
+              <i class="fa fa-envelope text-secondary mt-1 mr-3"></i>
+              <span class="text-gray-400">liyueen@example.com</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-phone text-secondary mt-1 mr-3"></i>
+              <span class="text-gray-400">+86 138 **** 8888</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-map-marker text-secondary mt-1 mr-3"></i>
+              <span class="text-gray-400">北京市朝阳区</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-800 pt-8 text-center text-gray-500">
+        <p>&copy; 2024 李月恩. 保留所有权利.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 回到顶部按钮 -->
+  <button id="back-to-top" class="fixed bottom-8 right-8 bg-primary hover:bg-primary/90 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 opacity-0 invisible z-40">
+    <i class="fa fa-angle-up text-xl"></i>
+  </button>
+
+  <!-- JavaScript -->
+  <script>
+    // 导航栏滚动效果
+    const navbar = document.getElementById('navbar');
+    const backToTop = document.getElementById('back-to-top');
+    
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 50) {
+        navbar.classList.add('bg-dark/95', 'backdrop-blur-md', 'shadow-lg');
+        navbar.classList.remove('bg-transparent');
+        
+        backToTop.classList.remove('opacity-0', 'invisible');
+        backToTop.classList.add('opacity-100', 'visible');
+      } else {
+        navbar.classList.remove('bg-dark/95', 'backdrop-blur-md', 'shadow-lg');
+        navbar.classList.add('bg-transparent');
+        
+        backToTop.classList.add('opacity-0', 'invisible');
+        backToTop.classList.remove('opacity-100', 'visible');
+      }
+    });
+    
+    // 移动端菜单切换
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    menuToggle.addEventListener('click', function() {
+      mobileMenu.classList.toggle('hidden');
+      const icon = menuToggle.querySelector('i');
+      if (icon.classList.contains('fa-bars')) {
+        icon.classList.replace('fa-bars', 'fa-times');
+      } else {
+        icon.classList.replace('fa-times', 'fa-bars');
+      }
+    });
+    
+    // 平滑滚动
